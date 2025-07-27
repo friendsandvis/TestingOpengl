@@ -1,9 +1,11 @@
 #pragma once
-
+#include<glad/glad.h>
+class WindMaker;
 class OpenglApplicationManagerBase
 {
 public:
-	void Init();
+	void Init(WindMaker* window);
+	void InitView(WindMaker* window);
 	//basic necessary initialization of 
 	virtual void Render() = 0;
 	virtual void PreRenderUpdate() {}
@@ -14,6 +16,8 @@ public:
 	{
 		return m_imguiAllowed;
 	}
+	void RenderBase();
+	void ClearBackBuffer(float clearcolour[4]);
 	OpenglApplicationManagerBase();
 	virtual ~OpenglApplicationManagerBase();
 
@@ -23,4 +27,5 @@ protected:
 	virtual void InitExtras() {}
 	//imgui related
 	bool m_imguiAllowed;
+	WindMaker* m_window;
 };
