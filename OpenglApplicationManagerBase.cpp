@@ -1,5 +1,6 @@
 #include"OpenglApplicationManagerBase.h"
 #include"windmaker.h"
+#include"GLFWWindmaker.h"
 
 OpenglApplicationManagerBase::OpenglApplicationManagerBase()
 {
@@ -19,9 +20,15 @@ void OpenglApplicationManagerBase::Init(WindMaker* window)
 
 void OpenglApplicationManagerBase::RenderBase()
 {
-	float clearcolour[4] = {1.0f, 0.0f, 0.0f, 1.0f};
-	ClearBackBuffer(clearcolour);
-	glfwSwapBuffers(m_window->GetGLFWWindow());
+	GLFWWindMaker* glfwWindow = dynamic_cast<GLFWWindMaker*>(m_window);
+	if (glfwWindow != nullptr)
+	{
+		glfwSwapBuffers(glfwWindow->GetGLFWWindow());
+	}
+	else
+	{
+		assert(false);//not implemented for another window?
+	}
 }
 
 void OpenglApplicationManagerBase::ClearBackBuffer(float clearcolour[4])

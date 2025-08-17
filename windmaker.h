@@ -1,8 +1,7 @@
 #pragma once
-#include<GLFW/glfw3.h>
 #include<string>
+#include"Renderable.h"
 
-class Renderable;
 class ProcManager
 {
 public:
@@ -14,16 +13,13 @@ class WindMaker
 public:
 	WindMaker();
 	~WindMaker();
-	void CreateWind(unsigned width, unsigned height, std::string windowname);
-	void RunLoop(Renderable* openglManager);
-	GLFWwindow* GetGLFWWindow() { return m_glfwWindow; }
+	virtual void CreateWind(unsigned width, unsigned height, std::string windowname) = 0;
+	virtual void RunLoop(Renderable* openglManager) = 0;
 	unsigned int GetWidth() { return m_width; }
 	unsigned int GetHeight() { return m_height; }
-private:
+protected:
 	unsigned int m_width;
 	unsigned int m_height;
-	bool m_GLFWinitialized;
-	GLFWwindow* m_glfwWindow;
 	
 
 };

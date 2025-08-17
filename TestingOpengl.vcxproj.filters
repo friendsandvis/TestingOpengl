@@ -36,6 +36,9 @@
     <ClCompile Include="SimpleTestApplication.cpp">
       <Filter>applications</Filter>
     </ClCompile>
+    <ClCompile Include="GLFWWindmaker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="OpenglApplicationManagerBase.h">
@@ -52,6 +55,9 @@
     </ClInclude>
     <ClInclude Include="SimpleTestApplication.h">
       <Filter>applications</Filter>
+    </ClInclude>
+    <ClInclude Include="GLFWWindmaker.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

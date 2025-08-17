@@ -129,6 +129,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="glad.c" />
+    <ClCompile Include="GLFWWindmaker.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="OpenglApplicationManagerBase.cpp" />
     <ClCompile Include="OpenglManager.cpp" />
@@ -136,6 +137,7 @@
     <ClCompile Include="windmaker.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="GLFWWindmaker.h" />
     <ClInclude Include="OpenglApplicationManagerBase.h" />
     <ClInclude Include="OpenglManager.h" />
     <ClInclude Include="Renderable.h" />
