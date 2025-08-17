@@ -1,11 +1,16 @@
 #pragma once
 #include<string>
 #include"Renderable.h"
+#include"WindowProcHook.h"
 
 class ProcManager
 {
 public:
+
+	static WindowProcHook* s_prochook;
 	static Renderable* openglManager;
+	inline static void SetProcHook(WindowProcHook* ahook) { s_prochook = ahook; }
+	static LRESULT CALLBACK WindowProc(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
 };
 
 class WindMaker

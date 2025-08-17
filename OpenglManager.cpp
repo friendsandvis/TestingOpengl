@@ -3,6 +3,7 @@
 #include"OpenglApplicationManagerBase.h"
 #include"Renderable.h"
 #include"GLFWWindmaker.h"
+#include"Win32WindMaker.h"
 OpenglManager::OpenglManager()
 	:m_appManager(nullptr),
 	m_window(nullptr)
@@ -18,15 +19,28 @@ void OpenglManager::Init(WindMaker* window, OpenglApplicationManagerBase* appman
 	m_window = window;
 	m_appManager = appmanager;
 	GLFWWindMaker* glfwWindow = dynamic_cast<GLFWWindMaker*>(m_window);
+	Win32WindMaker* win32Window = dynamic_cast<Win32WindMaker*>(m_window);
 	if (glfwWindow != nullptr)
 	{
 		glfwMakeContextCurrent(glfwWindow->GetGLFWWindow());
 	}
 	else
 	{
-		assert(false);//not implemented for another window?
+		
+		assert(win32Window != nullptr);
+		//create basic context to init
+		win32Window->CreateBasicContext();
+		win32Window->MakeBasicContextCurrent();
 	}
-	gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+	if (glfwWindow != nullptr)
+	{
+		gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
+	}
+	else 
+	{
+		assert(win32Window != nullptr);
+		gladLoadGLLoader((GLADloadproc)wglGetProcAddress);
+	}
 	m_appManager->Init(window);
 }
 

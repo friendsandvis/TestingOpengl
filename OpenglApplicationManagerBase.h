@@ -1,7 +1,8 @@
 #pragma once
 #include<glad/glad.h>
+#include"WindowProcHook.h"
 class WindMaker;
-class OpenglApplicationManagerBase
+class OpenglApplicationManagerBase: public WindowProcHook
 {
 public:
 	void Init(WindMaker* window);

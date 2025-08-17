@@ -39,6 +39,12 @@
     <ClCompile Include="GLFWWindmaker.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Win32WindMaker.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="WindowProcHook.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="OpenglApplicationManagerBase.h">
@@ -57,6 +63,12 @@
       <Filter>applications</Filter>
     </ClInclude>
     <ClInclude Include="GLFWWindmaker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Win32WindMaker.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WindowProcHook.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
