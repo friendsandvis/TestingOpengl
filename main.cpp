@@ -1,5 +1,6 @@
 #include"OpenglManager.h"
 #include"GLFWWindmaker.h"
+#include"Win32WindMaker.h"
 #include<cassert>
 #include"SimpleTestApplication.h"
 
@@ -8,7 +9,7 @@
 int main()
 {
 	//windowing
-	WindMaker* window = new GLFWWindMaker();
+	WindMaker* window = new Win32WindMaker();//new GLFWWindMaker();
 	window->CreateWind(WINWIDTH, WINHEIGHT, "testingOpengl");
 	OpenglManager openglManager;
 	OpenglApplicationManagerBase* openglAppManager = nullptr;
@@ -17,6 +18,7 @@ int main()
 	assert(windhook != nullptr);//because all applications derive from base app which is derived from interface
 	ProcManager::SetProcHook(windhook);
 	openglManager.Init(window,openglAppManager);
+	//const GLubyte* versionString = glGetString(GL_VERSION);
 	window->RunLoop(&openglManager);
 	openglManager.Destroy();
 	if (openglAppManager)

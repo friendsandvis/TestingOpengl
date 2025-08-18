@@ -29,8 +29,8 @@ void OpenglManager::Init(WindMaker* window, OpenglApplicationManagerBase* appman
 		
 		assert(win32Window != nullptr);
 		//create basic context to init
-		win32Window->CreateBasicContext();
-		win32Window->MakeBasicContextCurrent();
+		win32Window->CreateFinalContext();
+		win32Window->MakeContextCurrent();
 	}
 	if (glfwWindow != nullptr)
 	{
@@ -39,7 +39,7 @@ void OpenglManager::Init(WindMaker* window, OpenglApplicationManagerBase* appman
 	else 
 	{
 		assert(win32Window != nullptr);
-		gladLoadGLLoader((GLADloadproc)wglGetProcAddress);
+		gladLoadGLLoader((GLADloadproc)Win32WindMaker::GetGLFunctionPtr);
 	}
 	m_appManager->Init(window);
 }

@@ -1,6 +1,7 @@
 #include"OpenglApplicationManagerBase.h"
 #include"windmaker.h"
 #include"GLFWWindmaker.h"
+#include"Win32WindMaker.h"
 
 OpenglApplicationManagerBase::OpenglApplicationManagerBase()
 {
@@ -21,13 +22,15 @@ void OpenglApplicationManagerBase::Init(WindMaker* window)
 void OpenglApplicationManagerBase::RenderBase()
 {
 	GLFWWindMaker* glfwWindow = dynamic_cast<GLFWWindMaker*>(m_window);
+	Win32WindMaker* win32Window = dynamic_cast<Win32WindMaker*>(m_window);
 	if (glfwWindow != nullptr)
 	{
 		glfwSwapBuffers(glfwWindow->GetGLFWWindow());
 	}
 	else
 	{
-		assert(false);//not implemented for another window?
+		assert(win32Window !=nullptr);
+		win32Window->SwapBuffers();
 	}
 }
 
