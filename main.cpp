@@ -3,6 +3,7 @@
 #include"Win32WindMaker.h"
 #include<cassert>
 #include"SimpleTestApplication.h"
+#include"SimpleTriangleApplication.h"
 
 #define WINWIDTH 1920
 #define WINHEIGHT 1080
@@ -13,7 +14,7 @@ int main()
 	window->CreateWind(WINWIDTH, WINHEIGHT, "testingOpengl");
 	OpenglManager openglManager;
 	OpenglApplicationManagerBase* openglAppManager = nullptr;
-	openglAppManager = new SimpleTestApplication();
+	openglAppManager = new SimpleTriangleApplication();//new SimpleTestApplication();
 	WindowProcHook* windhook = dynamic_cast<WindowProcHook*>(openglAppManager);
 	assert(windhook != nullptr);//because all applications derive from base app which is derived from interface
 	ProcManager::SetProcHook(windhook);

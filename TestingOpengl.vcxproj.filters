@@ -45,6 +45,12 @@
     <ClCompile Include="WindowProcHook.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="SimpleTriangleApplication.cpp">
+      <Filter>applications</Filter>
+    </ClCompile>
+    <ClCompile Include="OpenglShader.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="OpenglApplicationManagerBase.h">
@@ -69,6 +75,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="WindowProcHook.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="SimpleTriangleApplication.h">
+      <Filter>applications</Filter>
+    </ClInclude>
+    <ClInclude Include="OpenglShader.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
