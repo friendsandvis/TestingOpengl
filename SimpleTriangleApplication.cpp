@@ -3,9 +3,9 @@
 
 float triangleVerticies_ndc[] =
 {
-	0.5f,-0.5f,0.0f,//right bottom
-	-0.5f,-0.5f,0.0f,//left bottom
-	0.0f,0.5f,0.0f //top
+	1.0f,-1.0f,0.0f,//right bottom
+	-1.0f,-1.0f,0.0f,//left bottom
+	0.0f,1.0f,0.0f //top
 };
 void SimpleTriangleApplication::InitExtras()
 {

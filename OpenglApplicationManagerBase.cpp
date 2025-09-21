@@ -43,6 +43,6 @@ void OpenglApplicationManagerBase::ClearBackBuffer(float clearcolour[4])
 void OpenglApplicationManagerBase::InitView(WindMaker* window)
 {
 	m_window = window;
-	glViewport(0, 0, m_window->GetWidth(), m_window->GetHeight());
+	glViewport(0, 0, m_window->GetRenderableWidth(), m_window->GetRenderableHeight());
 
 }

@@ -4,7 +4,9 @@ WindowProcHook* ProcManager::s_prochook = nullptr;
 Renderable* ProcManager::openglManager = nullptr;
 WindMaker::WindMaker()
 	:m_width(0),
-	m_height(0)
+	m_height(0),
+	m_renderableWidth(0),
+	m_renderableHeight(0)
 {
 
 }

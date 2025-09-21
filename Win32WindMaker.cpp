@@ -41,9 +41,13 @@ void Win32WindMaker::CreateWind(unsigned width, unsigned height, std::string win
 	ATOM atomres = RegisterClass(&wndclass);
 	assert(atomres != 0);
 	m_hwnd =
-		CreateWindowEx(0, CLASS_NAME, windowName_wstr.c_str(), WS_OVERLAPPEDWINDOW, 0, 0, m_width, m_height, NULL, NULL, wndclass.hInstance, NULL);
+		CreateWindowEx(0, CLASS_NAME, windowName_wstr.c_str(), WS_OVERLAPPEDWINDOW, 0, 0, width, height, NULL, NULL, wndclass.hInstance, NULL);
 	assert(m_hwnd != NULL);
 	ShowWindow(m_hwnd, SW_SHOW);
+	RECT clientRect = {0};
+	GetClientRect(m_hwnd, &clientRect);
+	m_renderableWidth = static_cast<unsigned int>(clientRect.right - clientRect.left);
+	m_renderableHeight = static_cast<unsigned int>(clientRect.bottom - clientRect.top);
 
 }
 void Win32WindMaker::RunLoop(Renderable* openglManager)

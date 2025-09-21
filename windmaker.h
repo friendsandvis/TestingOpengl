@@ -22,9 +22,13 @@ public:
 	virtual void RunLoop(Renderable* openglManager) = 0;
 	unsigned int GetWidth() { return m_width; }
 	unsigned int GetHeight() { return m_height; }
+	unsigned int GetRenderableWidth() { return m_renderableWidth; }
+	unsigned int GetRenderableHeight() { return m_renderableHeight; }
 protected:
 	unsigned int m_width;
 	unsigned int m_height;
+	unsigned int m_renderableWidth;
+	unsigned int m_renderableHeight;
 	
 
 };
