@@ -4,17 +4,29 @@
 #include<cassert>
 #include"SimpleTestApplication.h"
 #include"SimpleTriangleApplication.h"
+#include"SimpleQuadApplication.h"
+#include<iostream>
 
 #define WINWIDTH 1920
 #define WINHEIGHT 1080
 int main()
 {
+	std::cout << "0.quadApplication.\n";
+	std::cout << "1.triangleApplication.\n";
+	int appnumber;
+	std::cin >> appnumber;
 	//windowing
 	WindMaker* window = new Win32WindMaker();//new GLFWWindMaker();
 	window->CreateWind(WINWIDTH, WINHEIGHT, "testingOpengl");
 	OpenglManager openglManager;
 	OpenglApplicationManagerBase* openglAppManager = nullptr;
-	openglAppManager = new SimpleTriangleApplication();//new SimpleTestApplication();
+	switch(appnumber)
+	{
+	case 0:
+		openglAppManager = new SimpleQuadApplication(); break;
+	case 1:
+		openglAppManager = new SimpleTriangleApplication();break;
+	}
 	WindowProcHook* windhook = dynamic_cast<WindowProcHook*>(openglAppManager);
 	assert(windhook != nullptr);//because all applications derive from base app which is derived from interface
 	ProcManager::SetProcHook(windhook);

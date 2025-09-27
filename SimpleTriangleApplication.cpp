@@ -1,5 +1,6 @@
 #include"SimpleTriangleApplication.h"
 #include"BasicModelManager.h"
+#include<assert.h>
 void SimpleTriangleApplication::InitExtras()
 {
 	//shaders
@@ -53,5 +54,13 @@ void SimpleTriangleApplication::CompileShaderInternal(unsigned int& shader, cons
 	strcpy_s(shadersourcecpy, shaderSource.GetSource().length(), shaderSource.GetSource().c_str());
 	glShaderSource(shader, 1, &shadersourcecpy, NULL);
 	glCompileShader(shader);
+	GLint compileSucess;
+	glGetShaderiv(shader, GL_COMPILE_STATUS, &compileSucess);
+	if (!compileSucess)
+	{
+		char shaderinfo[256];
+		glGetShaderInfoLog(shader, 256, NULL, shaderinfo);
+		assert(compileSucess);
+	}
 	delete[] shadersourcecpy;
 }

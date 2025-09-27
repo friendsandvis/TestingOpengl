@@ -7,12 +7,19 @@ float triangleVerticies_ndc[] =
 	-1.0f,-1.0f,0.0f, 0.0f,0.0f,1.0f,//left bottom
 	0.0f,1.0f,0.0f,0.0f,0.0f,1.0f  // mid top
 };
-float quadVerticies_ndc_indexrender[] =
+float quadVerticies_ndc_indexrender_VertexV1[] =
 {
 	1.0f,-1.0f,0.0f, 0.0f,0.0f,1.0f,//right bottom(0)
 	-1.0f,-1.0f,0.0f, 0.0f,0.0f,1.0f,//left bottom(1)
 	-1.0f,1.0f,0.0f,0.0f,0.0f,1.0f,  // left top(2)
 	 1.0f,1.0f,0.0f,0.0f,0.0f,1.0f,  // right top(3)
+};
+float quadVerticies_ndc_indexrender_VertexV0[] =
+{
+	1.0f,-1.0f,0.0f, 1.0f,1.0f,//right bottom(0)
+	-1.0f,-1.0f,0.0f, 0.0f,1.0f,//left bottom(1)
+	-1.0f,1.0f,0.0f,0.0f,0.0f,  // left top(2)
+	 1.0f,1.0f,0.0f,1.0f,0.0f,  // right top(3)
 };
 float quadVerticies_ndc[] =
 {
@@ -40,8 +47,8 @@ void BasicModelManager::InitTriangleModel(Model& outModel)
 void BasicModelManager::InitPlaneModel(Model& outModel)
 {
 	outModel.Init(true);
-	outModel.SetVertexVersion(VertexVersion::VERTEXVERSION1);
-	outModel.InitVertexData(quadVerticies_ndc_indexrender, sizeof(quadVerticies_ndc_indexrender) / sizeof(float));
+	outModel.SetVertexVersion(VertexVersion::VERTEXVERSION0);
+	outModel.InitVertexData(quadVerticies_ndc_indexrender_VertexV0, sizeof(quadVerticies_ndc_indexrender_VertexV0) / sizeof(float));
 	outModel.InitIndexData(quadindicies, sizeof(quadindicies) / sizeof(unsigned int));
 	outModel.InitVAO();
 

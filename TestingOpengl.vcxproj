@@ -136,6 +136,7 @@
     <ClCompile Include="OpenglApplicationManagerBase.cpp" />
     <ClCompile Include="OpenglManager.cpp" />
     <ClCompile Include="OpenglShader.cpp" />
+    <ClCompile Include="SimpleQuadApplication.cpp" />
     <ClCompile Include="SimpleTestApplication.cpp" />
     <ClCompile Include="SimpleTriangleApplication.cpp" />
     <ClCompile Include="Win32WindMaker.cpp" />
@@ -150,6 +151,7 @@
     <ClInclude Include="OpenglManager.h" />
     <ClInclude Include="OpenglShader.h" />
     <ClInclude Include="Renderable.h" />
+    <ClInclude Include="SimpleQuadApplication.h" />
     <ClInclude Include="SimpleTestApplication.h" />
     <ClInclude Include="SimpleTriangleApplication.h" />
     <ClInclude Include="VertexManager.h" />

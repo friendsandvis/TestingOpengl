@@ -22,6 +22,12 @@ void Model::InitVAO()
 	}
 	switch (m_vertexVersion)
 	{
+	case VERTEXVERSION0:
+		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(0));
+		glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)(3 * sizeof(float)));
+		glEnableVertexAttribArray(0);
+		glEnableVertexAttribArray(2);
+		break;
 	case VERTEXVERSION1:
 		glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(0));
 		glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, 6 * sizeof(float), (void*)(3 * sizeof(float)));
@@ -40,6 +46,9 @@ void Model::InitVertexData(const float* vertexData, const size_t vertexDataLen)
 	//determine num verticies
 	switch (m_vertexVersion)
 	{
+	case VertexVersion::VERTEXVERSION0:
+		m_numVerticies = vertexDataLen / 5;
+		break;
 	case VertexVersion::VERTEXVERSION1:
 		m_numVerticies = vertexDataLen / 6;
 		break;
