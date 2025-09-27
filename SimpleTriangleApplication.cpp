@@ -1,12 +1,5 @@
 #include"SimpleTriangleApplication.h"
-
-
-float triangleVerticies_ndc[] =
-{
-	1.0f,-1.0f,0.0f,//right bottom
-	-1.0f,-1.0f,0.0f,//left bottom
-	0.0f,1.0f,0.0f //top
-};
+#include"BasicModelManager.h"
 void SimpleTriangleApplication::InitExtras()
 {
 	//shaders
@@ -22,24 +15,14 @@ void SimpleTriangleApplication::InitExtras()
 	glAttachShader(m_simpleShaderprogram, m_simpleVS);
 	glAttachShader(m_simpleShaderprogram, m_simplePS);
 	glLinkProgram(m_simpleShaderprogram);
-	glGenBuffers(1, &m_triangleVBO);
-	glBindBuffer(GL_ARRAY_BUFFER, m_triangleVBO);
-	glBufferData(GL_ARRAY_BUFFER, sizeof(triangleVerticies_ndc), triangleVerticies_ndc, GL_STATIC_DRAW);
-	glBindBuffer(GL_ARRAY_BUFFER, NULL);
-	glGenVertexArrays(1, &m_triangleVAO);
-	glBindVertexArray(m_triangleVAO);
-	glBindBuffer(GL_ARRAY_BUFFER, m_triangleVBO);
-	glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float), (void*)(0));
-	glEnableVertexAttribArray(0);
-	glBindVertexArray(NULL);
+	BasicModelManager::InitTriangleModel(m_triangleModel);
 }
 void SimpleTriangleApplication::Render()
 {
 	float clearcolour[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 	ClearBackBuffer(clearcolour);
 	glUseProgram(m_simpleShaderprogram);
-	glBindVertexArray(m_triangleVAO);
-	glDrawArrays(GL_TRIANGLES, 0, 3);
+	m_triangleModel.Draw();
 	RenderBase();
 }
 

@@ -128,9 +128,11 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="BasicModelManager.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="GLFWWindmaker.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Model.cpp" />
     <ClCompile Include="OpenglApplicationManagerBase.cpp" />
     <ClCompile Include="OpenglManager.cpp" />
     <ClCompile Include="OpenglShader.cpp" />
@@ -141,13 +143,16 @@
     <ClCompile Include="WindowProcHook.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="BasicModelManager.h" />
     <ClInclude Include="GLFWWindmaker.h" />
+    <ClInclude Include="Model.h" />
     <ClInclude Include="OpenglApplicationManagerBase.h" />
     <ClInclude Include="OpenglManager.h" />
     <ClInclude Include="OpenglShader.h" />
     <ClInclude Include="Renderable.h" />
     <ClInclude Include="SimpleTestApplication.h" />
     <ClInclude Include="SimpleTriangleApplication.h" />
+    <ClInclude Include="VertexManager.h" />
     <ClInclude Include="Win32WindMaker.h" />
     <ClInclude Include="windmaker.h" />
     <ClInclude Include="WindowProcHook.h" />

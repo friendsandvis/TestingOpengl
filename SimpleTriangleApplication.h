@@ -1,6 +1,7 @@
 #pragma once
 #include"OpenglApplicationManagerBase.h"
 #include"OpenglShader.h"
+#include"Model.h"
 class SimpleTriangleApplication : public OpenglApplicationManagerBase
 {
 public:
@@ -12,8 +13,7 @@ public:
 
 private:
 	void CompileShaderInternal(unsigned int& shader, const OpenglShader& shaderSource);
-	unsigned int m_triangleVBO;
-	unsigned int m_triangleVAO;
+	Model m_triangleModel;
 	OpenglShader* m_simpleVS_source;
 	OpenglShader* m_simplePS_source;
 	unsigned int m_simpleVS;
