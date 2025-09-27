@@ -1,15 +1,25 @@
 #include"Model.h"
 #include<glad/glad.h>
+#include<cassert>
 
-void Model::Init()
+void Model::Init(bool useIndexBuffer)
 {
+	m_UseIndexBuffer = useIndexBuffer;
 	glGenBuffers(1, &m_VBO);
 	glGenVertexArrays(1, &m_VAO);
+	if (useIndexBuffer)
+	{
+		glGenBuffers(1, &m_EBO);
+	}
 }
 void Model::InitVAO()
 {
 	glBindVertexArray(m_VAO);
 	glBindBuffer(GL_ARRAY_BUFFER, m_VBO);
+	if (m_UseIndexBuffer)
+	{
+		glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
+	}
 	switch (m_vertexVersion)
 	{
 	case VERTEXVERSION1:
@@ -35,12 +45,21 @@ void Model::InitVertexData(const float* vertexData, const size_t vertexDataLen)
 		break;
 	}
 }
+void Model::InitIndexData(const unsigned int* indeciesData, const size_t indexDataLen)
+{
+	assert(m_UseIndexBuffer);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, m_EBO);
+	glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(unsigned int) * indexDataLen, indeciesData, GL_STATIC_DRAW);
+	glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, 0);
+	m_numIndicies = indexDataLen;
+}
 void Model::Draw()
 {
 	glBindVertexArray(m_VAO);
 	if (m_UseIndexBuffer)
 	{
 		//not implemented
+		glDrawElements(GL_TRIANGLES,m_numIndicies,GL_UNSIGNED_INT,0);
 	}
 	else
 	{
