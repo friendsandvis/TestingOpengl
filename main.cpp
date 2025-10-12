@@ -5,6 +5,7 @@
 #include"SimpleTestApplication.h"
 #include"SimpleTriangleApplication.h"
 #include"SimpleQuadApplication.h"
+#include"SimpleTexturedQuadApplication.h"
 #include<iostream>
 
 #define WINWIDTH 1920
@@ -13,6 +14,7 @@ int main()
 {
 	std::cout << "0.quadApplication.\n";
 	std::cout << "1.triangleApplication.\n";
+	std::cout << "2.texturedquadApplication.\n";
 	int appnumber;
 	std::cin >> appnumber;
 	//windowing
@@ -26,6 +28,8 @@ int main()
 		openglAppManager = new SimpleQuadApplication(); break;
 	case 1:
 		openglAppManager = new SimpleTriangleApplication();break;
+	case 2:
+		openglAppManager = new SimpleTexturedQuadApplication(); break;
 	}
 	WindowProcHook* windhook = dynamic_cast<WindowProcHook*>(openglAppManager);
 	assert(windhook != nullptr);//because all applications derive from base app which is derived from interface
