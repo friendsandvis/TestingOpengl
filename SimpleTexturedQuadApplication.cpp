@@ -37,6 +37,17 @@ void SimpleTexturedQuadApplication::Render()
 	float clearcolour[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 	ClearBackBuffer(clearcolour);
 	glUseProgram(m_simpleShaderprogram);
+	unsigned int projMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "projMat");
+	unsigned int viewMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "viewMat");
+	unsigned int modelMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "modelMat");
+	glm::mat4 projMat = m_mainCamera.GetProjectionMat();
+	glm::mat4 viewMat = m_mainCamera.GetViewMat();
+	glm::mat4 modelMat = { 1.0f };
+	float uniformScaleFact = 1.0f;
+	modelMat = glm::scale(modelMat, glm::vec3(uniformScaleFact, uniformScaleFact, uniformScaleFact));
+	glad_glUniformMatrix4fv(projMatShaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
+	glad_glUniformMatrix4fv(viewMatShaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
+	glad_glUniformMatrix4fv(modelMatShaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat));
 	glBindTexture(GL_TEXTURE_2D, m_texture);
 	m_planeModel.Draw();
 	RenderBase();

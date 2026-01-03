@@ -1,6 +1,7 @@
 #pragma once
 #include<glad/glad.h>
 #include"WindowProcHook.h"
+#include"Camera.h"
 class WindMaker;
 class OpenglApplicationManagerBase: public WindowProcHook
 {
@@ -29,4 +30,5 @@ protected:
 	//imgui related
 	bool m_imguiAllowed;
 	WindMaker* m_window;
+	Camera m_mainCamera;
 };

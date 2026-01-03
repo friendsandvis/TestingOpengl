@@ -16,6 +16,7 @@ OpenglApplicationManagerBase::~OpenglApplicationManagerBase()
 void OpenglApplicationManagerBase::Init(WindMaker* window)
 {
 	InitView(window);
+	m_mainCamera.SetAspectRatio(m_window->GetRenderableWidth(), m_window->GetRenderableHeight());
 	InitExtras();
 }
 

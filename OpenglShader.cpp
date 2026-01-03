@@ -2,6 +2,7 @@
 #include<iostream>
 #include<fstream>
 #include<cassert>
+#include<glad/glad.h>
 
 OpenglShader::OpenglShader(std::wstring shaderFileName)
 {
@@ -20,4 +21,8 @@ OpenglShader::OpenglShader(std::wstring shaderFileName)
 OpenglShader::~OpenglShader()
 {
 
+}
+unsigned int OpenglShader::GetShaderUniformLoc(unsigned int program, std::string uniformName)
+{
+	return glGetUniformLocation(program, uniformName.c_str());
 }

@@ -2,6 +2,7 @@
 #include"OpenglApplicationManagerBase.h"
 #include"OpenglShader.h"
 #include"Model.h"
+#include<string>
 class SimpleQuadApplication : public OpenglApplicationManagerBase
 {
 public:
@@ -10,9 +11,9 @@ public:
 	void Render() override;
 	void Destroy() override;
 	void InitExtras() override;
-
 private:
 	void CompileShaderInternal(unsigned int& shader, const OpenglShader& shaderSource);
+	
 	Model m_planeModel;
 	OpenglShader* m_simpleVS_source;
 	OpenglShader* m_simplePS_source;
