@@ -23,7 +23,7 @@ glm::mat4 Camera::GetProjectionMat(bool ortho)
 {
 	if (ortho)
 	{
-		//to calc
+		m_projMat = glm::ortho(0.0f, static_cast<float>(m_viewWidth), 0.0f, static_cast<float>(m_viewHeight),m_Near,m_Far);
 	}
 	else
 	{

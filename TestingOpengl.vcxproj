@@ -137,6 +137,7 @@
     <ClCompile Include="OpenglApplicationManagerBase.cpp" />
     <ClCompile Include="OpenglManager.cpp" />
     <ClCompile Include="OpenglShader.cpp" />
+    <ClCompile Include="SimpleModelApplication.cpp" />
     <ClCompile Include="SimpleQuadApplication.cpp" />
     <ClCompile Include="SimpleTestApplication.cpp" />
     <ClCompile Include="SimpleTexturedQuadApplication.cpp" />
@@ -154,6 +155,7 @@
     <ClInclude Include="OpenglManager.h" />
     <ClInclude Include="OpenglShader.h" />
     <ClInclude Include="Renderable.h" />
+    <ClInclude Include="SimpleModelApplication.h" />
     <ClInclude Include="SimpleQuadApplication.h" />
     <ClInclude Include="SimpleTestApplication.h" />
     <ClInclude Include="SimpleTexturedQuadApplication.h" />

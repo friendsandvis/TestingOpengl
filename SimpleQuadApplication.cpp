@@ -26,7 +26,7 @@ void SimpleQuadApplication::Render()
 	unsigned int projMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "projMat");
 	unsigned int viewMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "viewMat");
 	unsigned int modelMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "modelMat");
-	glm::mat4 projMat = m_mainCamera.GetProjectionMat();
+	glm::mat4 projMat = m_mainCamera.GetProjectionMat(false);
 	glm::mat4 viewMat = m_mainCamera.GetViewMat();
 	glm::mat4 modelMat = {1.0f};
 	float uniformScaleFact = 1.0f;
