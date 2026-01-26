@@ -15,6 +15,7 @@ private:
 	void CompileShaderInternal(unsigned int& shader, const OpenglShader& shaderSource);
 
 	Model m_planeModel;
+	Model m_cubeModel;
 	OpenglShader* m_simpleVS_source;
 	OpenglShader* m_simplePS_source;
 	unsigned int m_simpleVS;

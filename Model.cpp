@@ -2,8 +2,9 @@
 #include<glad/glad.h>
 #include<cassert>
 
-void Model::Init(bool useIndexBuffer)
+void Model::Init(VertexVersion vertVersion,bool useIndexBuffer)
 {
+	m_vertexVersion = vertVersion;
 	m_UseIndexBuffer = useIndexBuffer;
 	glGenBuffers(1, &m_VBO);
 	glGenVertexArrays(1, &m_VAO);

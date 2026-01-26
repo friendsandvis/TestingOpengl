@@ -3,7 +3,7 @@
 class Model
 {
 public:
-	void Init(bool useIndexBuffer = false);
+	void Init(VertexVersion vertVersion,bool useIndexBuffer = false);
 	unsigned int& GetVBO() { return m_VBO; }
 	void InitVertexData(const float* vertexData, const size_t vertexDataLen);
 	void InitIndexData(const unsigned int* indeciesData, const size_t indexDataLen);

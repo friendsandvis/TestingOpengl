@@ -7,16 +7,17 @@ void SimpleModelApplication::InitExtras()
 
 
 	m_simpleVS = glCreateShader(GL_VERTEX_SHADER);
-	m_simpleVS_source = new OpenglShader(L"shaders/simpleQuadVS.glsl");
+	m_simpleVS_source = new OpenglShader(L"shaders/simpleModelTestVS.glsl");
 	CompileShaderInternal(m_simpleVS, *m_simpleVS_source);
 	m_simplePS = glCreateShader(GL_FRAGMENT_SHADER);
-	m_simplePS_source = new OpenglShader(L"shaders/simpleQuadPS.glsl");
+	m_simplePS_source = new OpenglShader(L"shaders/simpleModelTestPS.glsl");
 	CompileShaderInternal(m_simplePS, *m_simplePS_source);
 	m_simpleShaderprogram = glCreateProgram();
 	glAttachShader(m_simpleShaderprogram, m_simpleVS);
 	glAttachShader(m_simpleShaderprogram, m_simplePS);
 	glLinkProgram(m_simpleShaderprogram);
 	BasicModelManager::InitPlaneModel(m_planeModel);
+	BasicModelManager::InitCubeModel(m_cubeModel);
 }
 void SimpleModelApplication::Render()
 {
@@ -29,12 +30,13 @@ void SimpleModelApplication::Render()
 	glm::mat4 projMat = m_mainCamera.GetProjectionMat(false);
 	glm::mat4 viewMat = m_mainCamera.GetViewMat();
 	glm::mat4 modelMat = { 1.0f };
-	float uniformScaleFact = 1.0f;
+	float uniformScaleFact = 2.0f;
 	modelMat = glm::scale(modelMat, glm::vec3(uniformScaleFact, uniformScaleFact, uniformScaleFact));
 	glad_glUniformMatrix4fv(projMatShaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
 	glad_glUniformMatrix4fv(viewMatShaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
 	glad_glUniformMatrix4fv(modelMatShaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat));
-	m_planeModel.Draw();
+	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+	m_cubeModel.Draw();
 	RenderBase();
 }
 
