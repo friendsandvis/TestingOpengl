@@ -130,6 +130,7 @@
   <ItemGroup>
     <ClCompile Include="BasicModelManager.cpp" />
     <ClCompile Include="Camera.cpp" />
+    <ClCompile Include="CameraMovementManager.cpp" />
     <ClCompile Include="glad.c" />
     <ClCompile Include="GLFWWindmaker.cpp" />
     <ClCompile Include="main.cpp" />
@@ -149,6 +150,7 @@
   <ItemGroup>
     <ClInclude Include="BasicModelManager.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="CameraMovementManager.h" />
     <ClInclude Include="GLFWWindmaker.h" />
     <ClInclude Include="Model.h" />
     <ClInclude Include="OpenglApplicationManagerBase.h" />

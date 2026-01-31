@@ -1,0 +1,160 @@
+
+#include"CameraMovementManager.h"
+#include<windowsx.h>
+FPSCameraController::FPSCameraController()
+	:m_cameratocontrol(nullptr),
+	m_movefrontbackmodifier(0.0f),
+	m_moveleftrightmodifier(0.0f),
+	m_mousefirstmove(true),
+	m_lastmouseXpos(0),
+	m_lastmouseYpos(0),
+	m_campitch(0.0f),
+
+	m_camyaw(-90.0f),
+	m_allowMouseMevementProcessing(true)
+{
+#ifndef UPDATECAMERAVECTORTECHNIQUE_UPDATETARGETPOSITION
+#endif
+}
+FPSCameraController::~FPSCameraController()
+{
+}
+
+void FPSCameraController::ProcessWindowProcEvent(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+
+	if (m_cameratocontrol == nullptr)
+	{
+		//nothing to manage so return
+		return;
+	}
+	switch (uMsg)
+	{
+
+	case WM_MOUSEWHEEL:
+	{
+		float wheeldelta = GET_WHEEL_DELTA_WPARAM(wParam) / 100.0f;
+		float fovupdated = m_cameratocontrol->GetFov() - wheeldelta;
+		m_cameratocontrol->SetFov(fovupdated);
+		break;
+	}
+	case WM_XBUTTONDOWN:
+	{
+		WORD xbutton = GET_XBUTTON_WPARAM(wParam);
+
+		if ((xbutton == XBUTTON1))
+		{
+			m_movefrontbackmodifier = -1.0f;
+		}
+		else
+		{
+			m_movefrontbackmodifier = 1.0f;
+		}
+
+		break;
+	}
+	case WM_KEYDOWN:
+	{
+
+		switch (wParam)
+		{
+		case VK_UP:
+		{
+			m_movefrontbackmodifier = 1.0f;
+			break;
+		}
+		case VK_DOWN:
+		{
+			m_movefrontbackmodifier = -1.0f;
+			break;
+		}
+		case VK_LEFT:
+		{
+			m_moveleftrightmodifier = -1.0f;
+			break;
+		}
+		case VK_RIGHT:
+		{
+			m_moveleftrightmodifier = 1.0f;
+			break;
+		}
+		default:
+			break;
+		}
+
+
+		break;
+	}
+	case WM_KEYUP:
+	case WM_XBUTTONUP:
+	{
+		m_moveleftrightmodifier = 0.0f;
+		m_movefrontbackmodifier = 0.0f; break;
+	}
+	default:
+		break;
+	case WM_MOUSEMOVE:
+	{
+		if (m_allowMouseMevementProcessing)
+		{
+			int xpos = GET_X_LPARAM(lParam);
+			int ypos = GET_Y_LPARAM(lParam);
+			if (m_mousefirstmove)
+			{
+				m_lastmouseXpos = xpos;
+				m_lastmouseYpos = ypos;
+				m_mousefirstmove = false;
+			}
+			float sensitivity = 0.1f;
+			int xoffset = xpos - m_lastmouseXpos;
+			int yoffset = m_lastmouseYpos - ypos;
+			m_lastmouseXpos = xpos;
+			m_lastmouseYpos = ypos;
+			float yawoffset = sensitivity * xoffset;
+			float pitchoffset = sensitivity * yoffset;
+#ifdef UPDATECAMERAVECTORTECHNIQUE_UPDATETARGETPOSITION
+			m_cameratocontrol->UpdateCameraVectors(pitchoffset, yawoffset);
+#else
+			m_camyaw += sensitivity * xoffset;
+			m_campitch += sensitivity * yoffset;
+			m_cameratocontrol->UpdateVectors(m_campitch, m_camyaw);
+#endif // UPDATECAMERAVECTORTECHNIQUE_UPDATETARGETPOSITION
+		}
+
+
+		break;
+	}
+	}
+}
+
+void FPSCameraController::Update()
+{
+	if (m_cameratocontrol == nullptr)
+	{
+		//nothing to manage so return
+		return;
+	}
+	if (m_movefrontbackmodifier != 0.0f)
+	{
+		glm::vec3 camforward = m_cameratocontrol->GetCameraForward();
+		camforward = glm::normalize(camforward);
+		glm::vec3 campos = m_cameratocontrol->GetCameraPosition();
+		campos = campos + 0.01f * m_movefrontbackmodifier * camforward;
+		m_cameratocontrol->SetCameraPosition(campos);
+		glm::vec3 camTargetpos = m_cameratocontrol->GetTargetPosition();
+		camTargetpos = camTargetpos + 0.01f * m_movefrontbackmodifier * camforward;
+		m_cameratocontrol->SetTargetPos(camTargetpos);
+	}
+	if (m_moveleftrightmodifier != 0.0f)
+	{
+		glm::vec3 camright = m_cameratocontrol->GetCameraRight();
+		glm::vec3 campos = m_cameratocontrol->GetCameraPosition();
+		campos = campos + 0.01f * m_moveleftrightmodifier * camright;
+		m_cameratocontrol->SetCameraPosition(campos);
+		//update target vector as well when moving leftright to keep the forward vvector same;else there could be a bug upon first mouse(rotation) movement after leftright movewment in some cases
+		glm::vec3 camTargetpos = m_cameratocontrol->GetTargetPosition();
+		camTargetpos = camTargetpos + 0.01f * m_moveleftrightmodifier * camright;
+		m_cameratocontrol->SetTargetPos(camTargetpos);
+
+	}
+}

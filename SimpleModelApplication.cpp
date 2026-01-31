@@ -4,8 +4,6 @@
 void SimpleModelApplication::InitExtras()
 {
 	//shaders
-
-
 	m_simpleVS = glCreateShader(GL_VERTEX_SHADER);
 	m_simpleVS_source = new OpenglShader(L"shaders/simpleModelTestVS.glsl");
 	CompileShaderInternal(m_simpleVS, *m_simpleVS_source);
@@ -18,6 +16,8 @@ void SimpleModelApplication::InitExtras()
 	glLinkProgram(m_simpleShaderprogram);
 	BasicModelManager::InitPlaneModel(m_planeModel);
 	BasicModelManager::InitCubeModel(m_cubeModel);
+	m_mainCamera.SetCameraPosition(glm::vec3{ 0.0f,0.0f,5.0f });
+	m_fpsCameraController.SetCameratoControl(&m_mainCamera);
 }
 void SimpleModelApplication::Render()
 {
@@ -30,7 +30,7 @@ void SimpleModelApplication::Render()
 	glm::mat4 projMat = m_mainCamera.GetProjectionMat(false);
 	glm::mat4 viewMat = m_mainCamera.GetViewMat();
 	glm::mat4 modelMat = { 1.0f };
-	float uniformScaleFact = 2.0f;
+	float uniformScaleFact = 1.0f;
 	modelMat = glm::scale(modelMat, glm::vec3(uniformScaleFact, uniformScaleFact, uniformScaleFact));
 	glad_glUniformMatrix4fv(projMatShaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
 	glad_glUniformMatrix4fv(viewMatShaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
@@ -76,4 +76,12 @@ void SimpleModelApplication::CompileShaderInternal(unsigned int& shader, const O
 		assert(compileSucess);
 	}
 	delete[] shadersourcecpy;
+}
+void SimpleModelApplication::ProcessWindowProcEvent(HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+	m_fpsCameraController.ProcessWindowProcEvent(hwnd, uMsg, wParam, lParam);
+}
+void SimpleModelApplication::PreRenderUpdate()
+{
+	m_fpsCameraController.Update();
 }

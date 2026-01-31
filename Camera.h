@@ -16,10 +16,22 @@ public:
 		m_viewHeight = viewHeight;
 		m_aspectRatio = ((float)viewWidth) / viewHeight;
 	}
+	glm::vec3 GetCameraForward() { return m_camForward; }
+	glm::vec3 GetCameraPosition() { return m_camPos; }
+	glm::vec3 GetTargetPosition() { return m_targetPos; }
+	glm::vec3 GetCameraRight() { return m_camRight; }
+	float GetFov() { return m_FovDegre; }
+	void SetFov(float fovdegree);
+	void SetCameraPosition(const glm::vec3& camPos) { m_camPos = camPos;}
+	void SetTargetPos(const glm::vec3& targetPos) { m_targetPos = targetPos; }
+	void UpdateVectors();
+	void UpdateVectors(float pitch,float yaw);
 private:
+	glm::vec3 m_targetPos;
 	glm::vec3 m_camPos;
 	glm::vec3 m_camUp;
 	glm::vec3 m_camForward;
+	glm::vec3 m_camRight;
 	float m_FovDegre;
 	float m_Near;
 	float m_Far;
