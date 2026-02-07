@@ -35,10 +35,17 @@ void OpenglApplicationManagerBase::RenderBase()
 	}
 }
 
-void OpenglApplicationManagerBase::ClearBackBuffer(float clearcolour[4])
+void OpenglApplicationManagerBase::ClearBackBuffer(float clearcolour[4], bool ClearDepth)
 {
 	glClearColor(clearcolour[0], clearcolour[1], clearcolour[2], clearcolour[3]);
-	glClear(GL_COLOR_BUFFER_BIT);
+	if (ClearDepth)
+	{
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+	}
+	else
+	{
+		glClear(GL_COLOR_BUFFER_BIT);
+	}
 }
 
 void OpenglApplicationManagerBase::InitView(WindMaker* window)

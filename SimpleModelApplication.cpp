@@ -18,11 +18,15 @@ void SimpleModelApplication::InitExtras()
 	BasicModelManager::InitCubeModel(m_cubeModel);
 	m_mainCamera.SetCameraPosition(glm::vec3{ 0.0f,0.0f,5.0f });
 	m_fpsCameraController.SetCameratoControl(&m_mainCamera);
+	//using depth test in model test app.
+	glEnable(GL_DEPTH_TEST);
+
 }
 void SimpleModelApplication::Render()
 {
 	float clearcolour[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 	ClearBackBuffer(clearcolour);
+	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glUseProgram(m_simpleShaderprogram);
 	unsigned int projMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "projMat");
 	unsigned int viewMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_simpleShaderprogram, "viewMat");
@@ -35,7 +39,7 @@ void SimpleModelApplication::Render()
 	glad_glUniformMatrix4fv(projMatShaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
 	glad_glUniformMatrix4fv(viewMatShaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
 	glad_glUniformMatrix4fv(modelMatShaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat));
-	glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+	glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
 	m_cubeModel.Draw();
 	RenderBase();
 }

@@ -6,9 +6,11 @@
 	uniform mat4 viewMat;
 	uniform mat4 modelMat;
 	out vec2 vertuv;
+	out vec3 Vpos;
 	
     void main()
     {
        gl_Position = (projMat * viewMat * modelMat) * vec4(vPos.x, vPos.y, vPos.z, 1.0);
 	   vertuv = vUV;
+	   Vpos = vPos.xyz;
     }

@@ -19,7 +19,7 @@ public:
 		return m_imguiAllowed;
 	}
 	void RenderBase();
-	void ClearBackBuffer(float clearcolour[4]);
+	void ClearBackBuffer(float clearcolour[4],bool ClearDepth = true);
 	OpenglApplicationManagerBase();
 	virtual ~OpenglApplicationManagerBase();
 
