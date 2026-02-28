@@ -72,6 +72,9 @@
     <ClCompile Include="CameraMovementManager.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="WaveApplication.cpp">
+      <Filter>applications</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="OpenglApplicationManagerBase.h">
@@ -127,6 +130,9 @@
     </ClInclude>
     <ClInclude Include="CameraMovementManager.h">
       <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="WaveApplication.h">
+      <Filter>applications</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
