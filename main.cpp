@@ -14,11 +14,13 @@
 #define WINHEIGHT 1080
 int main()
 {
+	
 	std::cout << "0.quadApplication.\n";
 	std::cout << "1.triangleApplication.\n";
 	std::cout << "2.texturedquadApplication.\n";
 	std::cout << "3.ModelApplication.\n";
 	std::cout << "4.WaveApplication.\n";
+	std::cout << "Enter App Number to run:-\n";
 	int appnumber;
 	std::cin >> appnumber;
 	//windowing

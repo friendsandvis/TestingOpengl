@@ -16,7 +16,8 @@ void WaveApplication::InitExtras()
 	glLinkProgram(m_bloodQuadShaderprogram);
 	BasicModelManager::InitPlaneModel(m_planeModel);
 	BasicModelManager::InitCubeModel(m_cubeModel);
-	m_mainCamera.SetCameraPosition(glm::vec3{ 0.0f,0.0f,5.0f });
+	m_mainCamera.SetCameraPosition(glm::vec3{ 3.0f,3.0f,25.0f });
+	m_mainCamera.SetTargetPos(glm::vec3{ 0.0f,0.0f,0.0f });
 	m_fpsCameraController.SetCameratoControl(&m_mainCamera);
 	//using depth test in model test app.
 	glEnable(GL_DEPTH_TEST);
@@ -28,20 +29,37 @@ void WaveApplication::Render()
 	ClearBackBuffer(clearcolour);
 	glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	glUseProgram(m_bloodQuadShaderprogram);
-	unsigned int projMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "projMat");
-	unsigned int viewMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "viewMat");
-	unsigned int modelMatShaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "modelMat");
+	unsigned int projMat_shaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "projMat");
+	unsigned int viewMat_shaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "viewMat");
+	unsigned int modelMat_shaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "modelMat");
+	unsigned int modelAlbedo_shaderLoc = OpenglShader::GetShaderUniformLoc(m_bloodQuadShaderprogram, "albedoCol");
 	glm::mat4 projMat = m_mainCamera.GetProjectionMat(false);
 	glm::mat4 viewMat = m_mainCamera.GetViewMat();
-	glm::mat4 modelMat = { 1.0f };
-	float uniformScaleFact = 3.0f;
-	modelMat = glm::scale(modelMat, glm::vec3(uniformScaleFact, uniformScaleFact, uniformScaleFact));
-	modelMat *= glm::rotate(modelMat, glm::radians(-90.0f), glm::vec3{ 1.0f,0.0f,0.0f });
-	glad_glUniformMatrix4fv(projMatShaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
-	glad_glUniformMatrix4fv(viewMatShaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
-	glad_glUniformMatrix4fv(modelMatShaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat));
+	
+	
+	glad_glUniformMatrix4fv(projMat_shaderLoc, 1, GL_FALSE, glm::value_ptr(projMat));
+	glad_glUniformMatrix4fv(viewMat_shaderLoc, 1, GL_FALSE, glm::value_ptr(viewMat));
 	glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+	//-----------------draw blood quad
+	glm::vec3 albedoCol_bloodQuad = glm::vec3{ 1.0f,0.0f,0.0f };
+	float uniformScaleFact_bloodQuad = 3.0f;
+	glm::mat4 modelMat_bloodQuad = { 1.0f };
+	modelMat_bloodQuad = glm::scale(modelMat_bloodQuad, glm::vec3(uniformScaleFact_bloodQuad, uniformScaleFact_bloodQuad, uniformScaleFact_bloodQuad));
+	modelMat_bloodQuad *= glm::rotate(modelMat_bloodQuad, glm::radians(-90.0f), glm::vec3{ 1.0f,0.0f,0.0f });
+	glad_glUniform3fv(modelAlbedo_shaderLoc, 1, glm::value_ptr(albedoCol_bloodQuad));
+	glad_glUniformMatrix4fv(modelMat_shaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat_bloodQuad));
+	
 	m_planeModel.Draw();
+	//-----------------draw object to float
+	glm::vec3 albedoCol_FloatObj = glm::vec3{ 0.0f,1.0f,0.0f };
+	glad_glUniform3fv(modelAlbedo_shaderLoc, 1, glm::value_ptr(albedoCol_FloatObj));
+	float uniformScaleFact_FloatObj = 0.75f;
+	glm::mat4 modelMat_FloatObj = { 1.0f };
+	glm::vec3 objectPos_FloatObj = glm::vec3{ 0.0f,1.0f,0.0f };
+	modelMat_FloatObj = glm::scale(modelMat_FloatObj, glm::vec3(uniformScaleFact_FloatObj, uniformScaleFact_FloatObj, uniformScaleFact_FloatObj));
+	modelMat_FloatObj *= glm::translate(modelMat_FloatObj, objectPos_FloatObj);
+	glad_glUniformMatrix4fv(modelMat_shaderLoc, 1, GL_FALSE, glm::value_ptr(modelMat_FloatObj));
+	m_cubeModel.Draw();
 	RenderBase();
 }
 
