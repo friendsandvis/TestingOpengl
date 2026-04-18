@@ -41,14 +41,20 @@ void OpenglManager::Init(WindMaker* window, OpenglApplicationManagerBase* appman
 		assert(win32Window != nullptr);
 		gladLoadGLLoader((GLADloadproc)Win32WindMaker::GetGLFunctionPtr);
 	}
-	m_appManager->Init(window);
+	if (m_appManager)
+	{
+		m_appManager->Init(window);
+	}
 }
 
 void OpenglManager::Render()
 {
-	m_appManager->PreRenderUpdate();
-	m_appManager->Render();
-	m_appManager->PostRenderUpdate();
+	if (m_appManager)
+	{
+		m_appManager->PreRenderUpdate();
+		m_appManager->Render();
+		m_appManager->PostRenderUpdate();
+	}
 }
 
 void OpenglManager::Destroy()
