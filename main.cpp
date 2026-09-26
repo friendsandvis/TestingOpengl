@@ -14,7 +14,7 @@
 #define WINHEIGHT 1080
 int main()
 {
-	
+	//need to create other common aps like modeltest and sponza loading.
 	std::cout << "0.quadApplication.\n";
 	std::cout << "1.triangleApplication.\n";
 	std::cout << "2.texturedquadApplication.\n";
