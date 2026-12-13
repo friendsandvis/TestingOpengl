@@ -128,6 +128,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AssimpManager.cpp" />
     <ClCompile Include="BasicModelManager.cpp" />
     <ClCompile Include="Camera.cpp" />
     <ClCompile Include="CameraMovementManager.cpp" />
@@ -149,6 +150,7 @@
     <ClCompile Include="WindowProcHook.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AssimpManager.h" />
     <ClInclude Include="BasicModelManager.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="CameraMovementManager.h" />

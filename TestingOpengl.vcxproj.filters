@@ -75,6 +75,9 @@
     <ClCompile Include="WaveApplication.cpp">
       <Filter>applications</Filter>
     </ClCompile>
+    <ClCompile Include="AssimpManager.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="OpenglApplicationManagerBase.h">
@@ -133,6 +136,9 @@
     </ClInclude>
     <ClInclude Include="WaveApplication.h">
       <Filter>applications</Filter>
+    </ClInclude>
+    <ClInclude Include="AssimpManager.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>
